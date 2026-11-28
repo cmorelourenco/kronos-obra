@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+    <head>
+        <meta name="robots" content="noindex" />
+        <script src="assets/static.js"></script>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#15181E" />
+        <title>Entrar · Kronos</title>
+
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+
+        <link rel="preload" as="style" href="assets/app-DdzNYuUU.css" /><link rel="modulepreload" as="script" href="assets/app-l0sNRNKZ.js" /><link rel="stylesheet" href="assets/app-DdzNYuUU.css" data-navigate-track="reload" /><script type="module" src="assets/app-l0sNRNKZ.js" data-navigate-track="reload"></script>    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+    <body x-data class="h-dvh overflow-hidden bg-k-backdrop font-sans text-k-text antialiased">
+        <div class="k-app relative mx-auto h-dvh w-full max-w-[480px] overflow-hidden bg-k-bg">
+            <div
+    x-data="{
+        phase: 'form',
+        error: null,
+        wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)) },
+        async submit() {
+            if (this.phase !== 'form') return;
+            this.error = null;
+            this.phase = 'loading';
+
+            let result = null;
+            try {
+                [result] = await Promise.all([kStatic.signIn(document.getElementById('phone').value), this.wait(1400)]);
+            } catch (e) {
+                result = { error: 'Sem ligação. Tente outra vez.' };
+            }
+
+            if (! result?.url) {
+                this.error = result?.error ?? 'Sem ligação. Tente outra vez.';
+                this.phase = 'form';
+                setTimeout(() => document.getElementById('phone')?.focus(), 320);
+                return;
+            }
+
+            this.phase = 'hello';
+            await this.wait(1800);
+            location.href = result.url;
+        },
+    }"
+    class="relative flex h-full flex-col overflow-hidden"
+>
+    <div aria-hidden="true" class="k-splash-glow pointer-events-none absolute inset-0 transition-opacity duration-500" :class="phase === 'hello' && 'opacity-0'"></div>
+
+    <form
+        id="signin-form"
+        x-on:submit.prevent="submit"
+        x-show="phase === 'form'"
+        x-transition:leave="transition duration-300 ease-in"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        class="relative flex h-full flex-col"
+        novalidate
+    >
+        <div class="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-[max(72px,env(safe-area-inset-top))] pb-6">
+            <div class="k-rise flex items-center gap-3.5">
+                <div class="flex size-14 items-center justify-center rounded-2xl bg-k-mint text-[26px] font-bold text-k-bg" aria-hidden="true">K</div>
+                <span class="text-[28px] font-bold tracking-[-0.02em]">Kronos</span>
+            </div>
+
+            <h1 class="k-rise mt-16 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]" style="animation-delay: 80ms">Por favor, insira o seu número de telemóvel</h1>
+
+            <ui-field class="min-w-0 [&amp;:not(:has([data-flux-field])):has([data-flux-control][disabled])&gt;[data-flux-label]]:opacity-50 [&amp;:has(&gt;[data-flux-radio-group][disabled])&gt;[data-flux-label]]:opacity-50 [&amp;:has(&gt;[data-flux-checkbox-group][disabled])&gt;[data-flux-label]]:opacity-50 block *:data-flux-label:mb-3 [&amp;&gt;[data-flux-label]:has(+[data-flux-description])]:mb-2 [&amp;&gt;[data-flux-label]+[data-flux-description]]:mt-0 [&amp;&gt;[data-flux-label]+[data-flux-description]]:mb-3 [&amp;&gt;[data-flux-description]:first-child:has(+*)]:mb-3 [&amp;&gt;*:not([data-flux-label])+[data-flux-description]]:mt-3 k-rise mt-8" style="animation-delay: 160ms;" data-flux-field>
+    <ui-label class="inline-flex items-center text-sm font-medium  [:where(&amp;)]:text-zinc-800 [:where(&amp;)]:dark:text-white [&amp;:has([data-flux-label-trailing])]:flex" for="phone" data-flux-label>
+    Número de telemóvel
+
+    
+    
+    </ui-label>
+                <div class="w-full relative block group/input" data-flux-input>
+            
+            <input
+                type="tel"
+                
+                class="w-full border block disabled:shadow-none dark:shadow-none appearance-none text-base sm:text-sm rounded-lg py-2 h-10 leading-[1.375rem] ps-3 pe-3 bg-white dark:bg-white/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-xs border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5 data-invalid:shadow-none data-invalid:border-red-500 dark:data-invalid:border-red-500 disabled:data-invalid:border-red-500 dark:disabled:data-invalid:border-red-500 !h-16 !text-xl !font-semibold !tracking-[0.04em]" id="phone" inputmode="tel" autocomplete="tel" enterkeyhint="go" placeholder="912 345 678" autofocus="autofocus" aria-describedby="phone-error" x-bind:aria-invalid="error ? 'true' : 'false'"
+                 name="phone"                                                                                                 data-flux-control
+                data-flux-group-target
+                                            >
+
+                    </div>
+                <p id="phone-error" role="alert" x-show="error" x-text="error" x-cloak class="mt-2 text-sm font-medium text-k-danger-soft"></p>
+</ui-field>
+
+            <!--[if BLOCK]><![endif]-->                <p class="k-rise mt-4 text-sm text-k-text-3" style="animation-delay: 240ms">Versão de teste: qualquer número serve.</p>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+
+        <div class="k-rise flex-none px-6 pt-4 pb-[max(28px,env(safe-area-inset-bottom))]" style="animation-delay: 240ms">
+            <button type="submit" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px] *:transition-opacity [&amp;[disabled]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[disabled]&gt;[data-flux-loading-indicator]]:opacity-100 [&amp;[disabled]]:pointer-events-none   k-btn k-btn-primary" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target">
+        <div class="absolute inset-0 flex items-center justify-center opacity-0" data-flux-loading-indicator>
+                <svg class="shrink-0 [:where(&amp;)]:size-4 animate-spin" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon">
+    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+                    </div>
+        
+        
+                    
+            
+            <span><span class="inline-flex items-center gap-3">Entrar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</span></span>
+    </button>
+        </div>
+    </form>
+
+    <div
+        x-show="phase === 'loading'"
+        x-cloak
+        x-transition:leave="transition duration-300 ease-out"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        role="status"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-6"
+    >
+        <span aria-hidden="true" class="k-fade-in size-14 animate-spin rounded-full border-4 border-k-track border-t-k-mint"></span>
+        <span class="k-fade-in text-[15px] text-k-text-3">A entrar…</span>
+    </div>
+
+    <div x-show="phase === 'hello'" x-cloak role="status" class="absolute inset-0 flex items-center justify-center px-6">
+        <p class="k-hello text-center text-[44px] leading-[1.1] font-bold tracking-[-0.03em] break-words k-hello-in" style="animation-delay: 200ms;">Olá, <span class="text-k-mint">Aníbal</span></p>
+    </div>
+</div>
+
+            <div
+    x-data="{
+        toasts: [],
+        nextId: 0,
+        add(message) {
+            if (! message) return;
+            const id = this.nextId++;
+            this.toasts.push({ id, message, show: true });
+            setTimeout(() => this.dismiss(id), 3200);
+        },
+        dismiss(id) {
+            const toast = this.toasts.find(t => t.id === id);
+            if (! toast) return;
+            toast.show = false;
+            setTimeout(() => this.toasts = this.toasts.filter(t => t.id !== id), 300);
+        },
+    }"
+    x-init="add(null)"
+    x-on:toast.window="add($event.detail.message ?? $event.detail[0]?.message)"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none absolute inset-x-6 top-[max(20px,env(safe-area-inset-top))] z-[60] flex flex-col items-center gap-2"
+>
+    <template x-for="toast in toasts" :key="toast.id">
+        <button
+            type="button"
+            x-show="toast.show"
+            x-transition:enter="transition duration-200 ease-out"
+            x-transition:enter-start="-translate-y-2 opacity-0"
+            x-transition:leave="transition duration-300 ease-in"
+            x-transition:leave-end="opacity-0"
+            x-on:click="dismiss(toast.id)"
+            class="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl bg-k-mint px-5 py-4 text-left text-[15px] font-semibold text-k-bg shadow-[0_12px_32px_rgba(0,0,0,.55)]"
+        >
+            <svg aria-hidden="true" class="size-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+            <span x-text="toast.message"></span>
+        </button>
+    </template>
+</div>
+                        
+        </div>
+
+        <script src="assets/flux.js" data-navigate-once></script>
+    <!-- Livewire Scripts -->
+<script src="assets/livewire.js"   data-csrf="R1BLP0wxeH2CNbVhfdg72h9fLHzlF5ZQVUQSyIcH" data-module-url="http://localhost:8000/livewire-89e90d6d" data-update-uri="http://localhost:8000/livewire-89e90d6d/update" data-navigate-once="true"></script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+    <head>
+        <meta name="robots" content="noindex" />
+        <script src="assets/static.js"></script>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#15181E" />
+        <title>Pedidos · Kronos</title>
+
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+
+        <link rel="preload" as="style" href="assets/app-DdzNYuUU.css" /><link rel="modulepreload" as="script" href="assets/app-l0sNRNKZ.js" /><link rel="stylesheet" href="assets/app-DdzNYuUU.css" data-navigate-track="reload" /><script type="module" src="assets/app-l0sNRNKZ.js" data-navigate-track="reload"></script>    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+    <body x-data class="h-dvh overflow-hidden bg-k-backdrop font-sans text-k-text antialiased">
+        <div class="k-app relative mx-auto h-dvh w-full max-w-[480px] overflow-hidden bg-k-bg">
+            <div class="relative flex h-full min-h-0 flex-col">
+    <!--[if BLOCK]><![endif]-->        <div class="k-bar-top relative z-20 flex-none pt-[env(safe-area-inset-top)] pb-4">
+            <header class="flex items-center justify-between px-6 pt-6 pb-1">
+            <h1 class="text-2xl font-bold tracking-[-0.02em]">Pedidos</h1>
+            <!--[if BLOCK]><![endif]-->    <a
+        href="perfil.html"
+        aria-label="Perfil de Aníbal Lourenço"
+        class="flex flex-none items-center justify-center rounded-full border border-k-border-strong bg-k-surface-2 text-[15px] font-semibold text-k-text hover:bg-k-raised"
+        style="width: 48px; height: 48px"
+    >AL</a>
+<!--[if ENDBLOCK]><![endif]-->        </header>
+
+        <div class="flex gap-3 px-6 pt-4">
+            <label class="flex h-14 min-w-0 flex-1 items-center gap-3 rounded-[14px] border border-k-border-input bg-k-surface px-[18px] focus-within:outline-2 focus-within:outline-k-mint">
+                <svg aria-hidden="true" class="flex-none text-k-text-3" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input
+                    type="search"
+                    x-on:input="kStatic.search($el.value)"
+                    aria-label="Pesquisar pedidos"
+                    placeholder="Pesquisar material, obra ou nº"
+                    class="min-w-0 flex-1 border-0 bg-transparent text-base text-k-text placeholder:text-k-text-3 focus:outline-none"
+                />
+            </label>
+
+            <button type="button" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px] *:transition-opacity [&amp;[data-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-flux-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-loading]&gt;[data-flux-loading-indicator]]:opacity-100 [&amp;[data-flux-loading]&gt;[data-flux-loading-indicator]]:opacity-100 data-loading:pointer-events-none data-flux-loading:pointer-events-none   k-icon-btn !relative !size-14 !rounded-[14px] !overflow-visible !bg-k-surface" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target" x-on:click="Flux.modal('filters').show()" aria-label="Filtrar">
+        <div class="absolute inset-0 flex items-center justify-center opacity-0" data-flux-loading-indicator>
+                <svg class="shrink-0 [:where(&amp;)]:size-4 animate-spin" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon">
+    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+                    </div>
+        
+        
+                    
+            
+            <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></span>
+    </button>
+        </div>
+
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <div class="flex items-center justify-between gap-3 px-6 pt-3">
+            <span data-k-count class="text-sm text-k-text-3"><strong class="text-k-text">6</strong> pedidos</span>
+
+            <ui-dropdown position="bottom end" offset="8" data-k-sort="data-k-sort" data-flux-dropdown>
+    <button type="button" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px]    k-sort-btn" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target" aria-label="Ordenar por: Por obra">
+        <svg aria-hidden="true" class="text-k-mint" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
+                    
+                    <span class="grid text-left">
+                        <!--[if BLOCK]><![endif]-->                            <span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Mais recentes</span>
+                                                    <span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Mais antigos</span>
+                                                    <span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Por estado</span>
+                                                    <span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Por obra</span>
+                        <!--[if ENDBLOCK]><![endif]-->                        <span class="col-start-1 row-start-1">Por obra</span>
+                    </span>
+                    <svg aria-hidden="true" class="k-sort-chevron text-k-text-3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+                <ui-menu
+    class="[:where(&amp;)]:min-w-48 p-[.3125rem] rounded-lg shadow-xs border border-zinc-200 dark:border-zinc-600 bg-white dark:bg-zinc-700 focus:outline-hidden k-menu" aria-label="Ordenar por"
+    popover="manual"
+    data-flux-menu
+>
+    <!--[if BLOCK]><![endif]-->                        <button type="button" class="flex items-center px-2 py-1.5 w-full focus:outline-hidden select-none rounded-md text-start text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-active:bg-zinc-50 dark:text-white dark:data-active:bg-zinc-600 **:data-flux-menu-item-icon:text-zinc-400 dark:**:data-flux-menu-item-icon:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current" data-flux-menu-item="data-flux-menu-item" x-on:click="location.href = 'pedidos.html'" aria-current="false">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <span class="flex-1">Mais recentes</span>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </button>
+                                            <button type="button" class="flex items-center px-2 py-1.5 w-full focus:outline-hidden select-none rounded-md text-start text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-active:bg-zinc-50 dark:text-white dark:data-active:bg-zinc-600 **:data-flux-menu-item-icon:text-zinc-400 dark:**:data-flux-menu-item-icon:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current" data-flux-menu-item="data-flux-menu-item" x-on:click="location.href = 'pedidos-antigos.html'" aria-current="false">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <span class="flex-1">Mais antigos</span>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </button>
+                                            <button type="button" class="flex items-center px-2 py-1.5 w-full focus:outline-hidden select-none rounded-md text-start text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-active:bg-zinc-50 dark:text-white dark:data-active:bg-zinc-600 **:data-flux-menu-item-icon:text-zinc-400 dark:**:data-flux-menu-item-icon:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current" data-flux-menu-item="data-flux-menu-item" x-on:click="location.href = 'pedidos-estado.html'" aria-current="false">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <span class="flex-1">Por estado</span>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </button>
+                                            <button type="button" class="flex items-center px-2 py-1.5 w-full focus:outline-hidden select-none rounded-md text-start text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-active:bg-zinc-50 dark:text-white dark:data-active:bg-zinc-600 **:data-flux-menu-item-icon:text-zinc-400 dark:**:data-flux-menu-item-icon:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current k-selected" data-flux-menu-item="data-flux-menu-item" x-on:click="location.href = 'pedidos-obra.html'" aria-current="true">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <span class="flex-1">Por obra</span>
+                            <!--[if BLOCK]><![endif]-->                                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                            <!--[if ENDBLOCK]><![endif]-->
+    </button>
+                    <!--[if ENDBLOCK]><![endif]-->
+</ui-menu>
+</ui-dropdown>
+        </div>
+        </div>
+    <!--[if ENDBLOCK]><![endif]-->
+    <main data-k-scroll class="no-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-[200px]">
+        <!--[if BLOCK]><![endif]-->        <div class="flex flex-col gap-10">
+            <!--[if BLOCK]><![endif]-->                <section class="flex flex-col gap-5">
+                    <h2 class="mt-1 text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Condomínio Parque Sul</h2>
+                    <!--[if BLOCK]><![endif]-->                        <a
+    href="pedido-4.html"
+    data-status="processing"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0037 · 24 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #3A3420; color: #F2DE9B;">
+        Em processamento
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Bloco térmico 30x20x25<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Condomínio Parque Sul</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Em processamento" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F2DE9B"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F2DE9B"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #2A2F38"></span>
+            <span class="truncate text-xs font-medium text-k-text-3">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #2A2F38"></span>
+            <span class="truncate text-xs font-medium text-k-text-3">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                                            <a
+    href="pedido-3.html"
+    data-status="processed"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0035 · 20 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #3D2E22; color: #F4C9A2;">
+        Processado
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Varão A500 Ø12<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Condomínio Parque Sul</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Processado" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F4C9A2"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F4C9A2"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F4C9A2"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #2A2F38"></span>
+            <span class="truncate text-xs font-medium text-k-text-3">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                    <!--[if ENDBLOCK]><![endif]-->                </section>
+                            <section class="flex flex-col gap-5">
+                    <h2 class="mt-1 text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Hotel Avenida</h2>
+                    <!--[if BLOCK]><![endif]-->                        <a
+    href="pedido-5.html"
+    data-status="processing"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0039 · 25 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #3A3420; color: #F2DE9B;">
+        Em processamento
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Cabo elétrico H07V-K 3G2,5 mm²<!--[if BLOCK]><![endif]--><span class="font-medium text-k-text-3"> + 2 materiais</span><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Hotel Avenida</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Em processamento" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F2DE9B"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #F2DE9B"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #2A2F38"></span>
+            <span class="truncate text-xs font-medium text-k-text-3">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #2A2F38"></span>
+            <span class="truncate text-xs font-medium text-k-text-3">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                                            <a
+    href="pedido-1.html"
+    data-status="delivered"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0027 · 10 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #1F3529; color: #BFE6CE;">
+        Entregue
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Areia lavada 0/4<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Hotel Avenida</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Entregue" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                    <!--[if ENDBLOCK]><![endif]-->                </section>
+                            <section class="flex flex-col gap-5">
+                    <h2 class="mt-1 text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Moradia Restelo</h2>
+                    <!--[if BLOCK]><![endif]-->                        <a
+    href="pedido-6.html"
+    data-status="delivered"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0042 · 27 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #1F3529; color: #BFE6CE;">
+        Entregue
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Cimento Portland CEM II 32,5 — sacos de 25 kg<!--[if BLOCK]><![endif]--><span class="font-medium text-k-text-3"> + 1 material</span><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Moradia Restelo</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Entregue" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                                            <a
+    href="pedido-2.html"
+    data-status="delivered"
+    class="block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input"
+>
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-xs text-k-text-3">REQ-2026-0031 · 18 nov</span>
+        <div data-flux-badge="data-flux-badge" class="inline-flex items-center font-medium whitespace-nowrap  [print-color-adjust:exact] text-sm py-1 **:data-flux-badge-icon:me-1.5 rounded-md px-2 text-zinc-700 [&amp;_button]:text-zinc-700! dark:text-zinc-200 dark:[&amp;_button]:text-zinc-200! bg-zinc-400/15 dark:bg-zinc-400/40 [&amp;:is(button)]:hover:bg-zinc-400/25 dark:[button]:hover:bg-zinc-400/50 !flex-none !rounded-full !border-0 !px-3 !py-1.5 !text-xs !font-semibold whitespace-nowrap" style="background: #1F3529; color: #BFE6CE;">
+        Entregue
+    </div>
+    </div>
+
+    <p class="mt-3 text-[19px] leading-[1.3] font-semibold break-words">
+        Tubo PVC Ø110<!--[if BLOCK]><![endif]--><span class="font-medium text-k-text-3"> + 1 material</span><!--[if ENDBLOCK]><![endif]-->    </p>
+
+    <p class="mt-1.5 flex items-center gap-2 text-[13px] text-k-text-3">
+        <svg aria-hidden="true" class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="truncate">Moradia Restelo</span>
+    </p>
+
+    <ol aria-label="Estado do pedido: Entregue" class="grid grid-cols-4 gap-1.5 mt-[18px]">
+    <!--[if BLOCK]><![endif]-->                <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Pedido</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Em proc.</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Processado</span>
+        </li>
+                    <li class="flex min-w-0 flex-col gap-1.5">
+            <span class="h-1.5 rounded-[3px]" style="background: #BFE6CE"></span>
+            <span class="truncate text-xs font-semibold text-k-text">Entregue</span>
+        </li>
+    <!--[if ENDBLOCK]><![endif]--></ol>
+</a>
+                    <!--[if ENDBLOCK]><![endif]-->                </section>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+    <!--[if ENDBLOCK]><![endif]-->
+    </main>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div aria-hidden="true" class="k-list-scrim absolute inset-0 z-[45] bg-[rgba(5,6,8,.55)]"></div>
+
+        <a
+            href="novo-pedido.html"
+            aria-label="Novo pedido"
+            class="absolute right-6 bottom-[calc(max(24px,env(safe-area-inset-bottom))+92px)] z-40 flex size-[68px] items-center justify-center rounded-full bg-white text-k-bg shadow-[0_10px_28px_rgba(0,0,0,.5)] hover:bg-[#F1F2F4]"
+        >
+            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+        <div aria-hidden="true" class="k-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px]"></div>
+
+<nav
+    aria-label="Navegação principal"
+    class="absolute inset-x-6 bottom-[max(24px,env(safe-area-inset-bottom))] z-40 flex gap-1.5 rounded-full bg-white p-1.5 shadow-[0_12px_32px_rgba(0,0,0,.55)]"
+>
+    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]-->            <a
+                href="inicio.html"
+                aria-label="Início"
+                class="flex h-14 min-w-[72px] flex-[1_1_0%] items-center justify-center rounded-full text-k-nav-icon hover:bg-black/5"
+            >
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+            </a>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <a
+                href="pedidos.html"
+                aria-current="page"
+                class="flex h-14 min-w-max flex-[1.4_1_0%] items-center justify-center gap-2 rounded-full bg-k-nav-active px-2.5 text-[14px] font-bold text-white"
+            >
+                <svg aria-hidden="true" class="flex-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                
+                <span class="grid">
+                    <span class="invisible col-start-1 row-start-1" aria-hidden="true">Assiduidade</span>
+                    <span class="col-start-1 row-start-1 text-center">Pedidos</span>
+                </span>
+            </a>
+        <!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->            <a
+                href="assiduidade.html"
+                aria-label="Assiduidade"
+                class="flex h-14 min-w-[72px] flex-[1_1_0%] items-center justify-center rounded-full text-k-nav-icon hover:bg-black/5"
+            >
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M9 15l2 2 4-4"/></svg>
+            </a>
+        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]--></nav>
+
+        <ui-modal  data-flux-modal>
+    
+    <dialog 
+        class="fixed m-0 p-8 min-w-[100%] overflow-y-auto mt-auto [--flux-flyout-translate:translateY(50px)] border-t bg-white dark:bg-zinc-800 border-transparent dark:border-zinc-700 k-sheet"
+         data-modal="filters"          data-flux-flyout                         x-data="fluxModal('filters', 'aKQR2cu0URwRZ9ZEcr5J')"
+                x-on:modal-show.document="handleShow($event)"
+        x-on:modal-close.document="handleClose($event)"
+    >
+                    <div class="flex max-h-[inherit] flex-col">
+                <div class="flex justify-center pt-3 pb-1" aria-hidden="true">
+                    <span class="h-[5px] w-11 rounded-[3px] bg-[#3A404A]"></span>
+                </div>
+                <div class="flex items-center justify-between px-6 pt-2 pb-1">
+                    <h2 class="text-xl font-semibold">Filtrar</h2>
+                    <ui-close data-flux-modal-close >
+    <button type="button" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px]    k-icon-btn !rounded-full !border-0 !bg-k-surface-2" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target" aria-label="Fechar">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+</ui-close>
+                </div>
+
+                <div class="no-scrollbar flex min-h-0 flex-col gap-[18px] overflow-y-auto px-6 pt-2 pb-5">
+                    <fieldset>
+                        <legend class="mb-1 text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Estado</legend>
+                        <!--[if BLOCK]><![endif]-->                            <label class="flex h-14 cursor-pointer items-center gap-3.5 border-b border-k-border px-1 text-base">
+                                <input type="checkbox" value="requested" class="peer sr-only" />
+                                <span aria-hidden="true" class="flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-[#3A404A] text-transparent peer-checked:border-k-mint peer-checked:bg-k-mint peer-checked:text-k-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-k-mint">
+                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                                </span>
+                                <span aria-hidden="true" class="size-2.5 flex-none rounded-full" style="background: #D4D6DA"></span>
+                                <span class="flex-1">Pedido</span>
+                                <span class="text-sm text-k-text-3">0</span>
+                            </label>
+                                                    <label class="flex h-14 cursor-pointer items-center gap-3.5 border-b border-k-border px-1 text-base">
+                                <input type="checkbox" value="processing" class="peer sr-only" />
+                                <span aria-hidden="true" class="flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-[#3A404A] text-transparent peer-checked:border-k-mint peer-checked:bg-k-mint peer-checked:text-k-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-k-mint">
+                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                                </span>
+                                <span aria-hidden="true" class="size-2.5 flex-none rounded-full" style="background: #F2DE9B"></span>
+                                <span class="flex-1">Em processamento</span>
+                                <span class="text-sm text-k-text-3">2</span>
+                            </label>
+                                                    <label class="flex h-14 cursor-pointer items-center gap-3.5 border-b border-k-border px-1 text-base">
+                                <input type="checkbox" value="processed" class="peer sr-only" />
+                                <span aria-hidden="true" class="flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-[#3A404A] text-transparent peer-checked:border-k-mint peer-checked:bg-k-mint peer-checked:text-k-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-k-mint">
+                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                                </span>
+                                <span aria-hidden="true" class="size-2.5 flex-none rounded-full" style="background: #F4C9A2"></span>
+                                <span class="flex-1">Processado</span>
+                                <span class="text-sm text-k-text-3">1</span>
+                            </label>
+                                                    <label class="flex h-14 cursor-pointer items-center gap-3.5 border-b border-k-border px-1 text-base">
+                                <input type="checkbox" value="delivered" class="peer sr-only" />
+                                <span aria-hidden="true" class="flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-[#3A404A] text-transparent peer-checked:border-k-mint peer-checked:bg-k-mint peer-checked:text-k-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-k-mint">
+                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                                </span>
+                                <span aria-hidden="true" class="size-2.5 flex-none rounded-full" style="background: #BFE6CE"></span>
+                                <span class="flex-1">Entregue</span>
+                                <span class="text-sm text-k-text-3">3</span>
+                            </label>
+                        <!--[if ENDBLOCK]><![endif]-->                    </fieldset>
+
+                    <div class="flex flex-col gap-2.5">
+                        <span class="text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Período</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            
+                            <!--[if BLOCK]><![endif]-->                                <button
+                                    type="button"
+                                    x-on:click="kStatic.setPeriod($el)"
+                                    data-k-period
+                                    aria-pressed="false"
+                                    class="flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold border-k-border-strong text-k-text-2 hover:border-k-text-4"
+                                >Hoje</button>
+                                                            <button
+                                    type="button"
+                                    x-on:click="kStatic.setPeriod($el)"
+                                    data-k-period
+                                    aria-pressed="false"
+                                    class="flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold border-k-border-strong text-k-text-2 hover:border-k-text-4"
+                                >Esta semana</button>
+                                                            <button
+                                    type="button"
+                                    x-on:click="kStatic.setPeriod($el)"
+                                    data-k-period
+                                    aria-pressed="false"
+                                    class="flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold border-k-border-strong text-k-text-2 hover:border-k-text-4"
+                                >Este mês</button>
+                                                            <button
+                                    type="button"
+                                    x-on:click="kStatic.setPeriod($el)"
+                                    data-k-period
+                                    aria-pressed="true"
+                                    class="flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold border-k-text bg-k-text text-k-bg"
+                                >Tudo</button>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-[1fr_2fr] gap-3 border-t border-k-border px-6 pt-4 pb-[max(28px,env(safe-area-inset-bottom))]">
+                    <button type="button" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px] *:transition-opacity [&amp;[data-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-flux-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-loading]&gt;[data-flux-loading-indicator]]:opacity-100 [&amp;[data-flux-loading]&gt;[data-flux-loading-indicator]]:opacity-100 data-loading:pointer-events-none data-flux-loading:pointer-events-none   k-btn k-btn-outline k-btn-sm" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target" x-on:click="kStatic.clearFilters()">
+        <div class="absolute inset-0 flex items-center justify-center opacity-0" data-flux-loading-indicator>
+                <svg class="shrink-0 [:where(&amp;)]:size-4 animate-spin" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon">
+    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+                    </div>
+        
+        
+                    
+            
+            <span>Limpar</span>
+    </button>
+                    <button type="button" class="relative items-center font-medium justify-center whitespace-nowrap disabled:opacity-50 dark:disabled:opacity-50 disabled:cursor-default disabled:pointer-events-none disabled:shadow-none justify-center h-10 text-sm rounded-lg gap-2 ps-4 pe-4 inline-flex  bg-white hover:bg-zinc-50 dark:bg-zinc-700 dark:hover:bg-zinc-600/75 text-zinc-800 dark:text-white border border-zinc-200 hover:border-zinc-200 disabled:border-zinc-200 border-b-zinc-300/80 dark:border-zinc-600 dark:hover:border-zinc-600 dark:disabled:border-zinc-600 shadow-xs [[data-flux-button-group]_&amp;]:border-s-0 [:is([data-flux-button-group]&gt;&amp;:first-child,_[data-flux-button-group]_:first-child&gt;&amp;)]:border-s-[1px] *:transition-opacity [&amp;[data-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-flux-loading]&gt;:not([data-flux-loading-indicator])]:opacity-0 [&amp;[data-loading]&gt;[data-flux-loading-indicator]]:opacity-100 [&amp;[data-flux-loading]&gt;[data-flux-loading-indicator]]:opacity-100 data-loading:pointer-events-none data-flux-loading:pointer-events-none   k-btn k-btn-primary k-btn-sm" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target" x-on:click="kStatic.applyFilters()">
+        <div class="absolute inset-0 flex items-center justify-center opacity-0" data-flux-loading-indicator>
+                <svg class="shrink-0 [:where(&amp;)]:size-4 animate-spin" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon">
+    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+                    </div>
+        
+        
+                    
+            
+            <span>Ver 6 pedidos</span>
+    </button>
+                </div>
+            </div>
+
+                        </dialog>
+</ui-modal>
+</div>
+
+            <div
+    x-data="{
+        toasts: [],
+        nextId: 0,
+        add(message) {
+            if (! message) return;
+            const id = this.nextId++;
+            this.toasts.push({ id, message, show: true });
+            setTimeout(() => this.dismiss(id), 3200);
+        },
+        dismiss(id) {
+            const toast = this.toasts.find(t => t.id === id);
+            if (! toast) return;
+            toast.show = false;
+            setTimeout(() => this.toasts = this.toasts.filter(t => t.id !== id), 300);
+        },
+    }"
+    x-init="add(null)"
+    x-on:toast.window="add($event.detail.message ?? $event.detail[0]?.message)"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none absolute inset-x-6 top-[max(20px,env(safe-area-inset-top))] z-[60] flex flex-col items-center gap-2"
+>
+    <template x-for="toast in toasts" :key="toast.id">
+        <button
+            type="button"
+            x-show="toast.show"
+            x-transition:enter="transition duration-200 ease-out"
+            x-transition:enter-start="-translate-y-2 opacity-0"
+            x-transition:leave="transition duration-300 ease-in"
+            x-transition:leave-end="opacity-0"
+            x-on:click="dismiss(toast.id)"
+            class="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl bg-k-mint px-5 py-4 text-left text-[15px] font-semibold text-k-bg shadow-[0_12px_32px_rgba(0,0,0,.55)]"
+        >
+            <svg aria-hidden="true" class="size-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+            <span x-text="toast.message"></span>
+        </button>
+    </template>
+</div>
+                        
+        </div>
+
+        <script src="assets/flux.js" data-navigate-once></script>
+    <!-- Livewire Scripts -->
+<script src="assets/livewire.js"   data-csrf="O5PiRFVrPLkWgGyuVBc7unATW6YkKkuWJwlmCZk1" data-module-url="http://localhost:8000/livewire-89e90d6d" data-update-uri="http://localhost:8000/livewire-89e90d6d/update" data-navigate-once="true"></script>
+</body>
+</html>
